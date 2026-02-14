@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Love Story 💗</title>
+<style>
+body {
+    margin:0;
+    background:white;
+    font-family: Arial, sans-serif;
+    font-style: italic;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+    flex-direction:column;
+    overflow:hidden;
+    color:#e91e63; /* لون وردي */
+}
+
+/* الأشهر */
+.month {
+    font-size:16px;
+    cursor:pointer;
+    margin:5px;
+    transition:0.3s;
+}
+.month:hover { transform: scale(1.2); }
+.hidden{ display:none; }
+
+/* قلوب صغيرة ملونة */
+.flyingHeart{
+    width:15px;
+    height:15px;
+    position:absolute;
+    border-radius:50%;
+    animation: fly 3s linear forwards;
+}
+@keyframes fly{
+    0%{ transform:translateY(0) scale(1); opacity:1; }
+    100%{ transform:translateY(-400px) scale(0.5); opacity:0; }
+}
+
+/* قلب كبير */
+.bigHeart {
+    width:180px;
+    height:160px;
+    background:#e91e63;
+    position:relative;
+    margin:20px auto;
+    transform:rotate(-45deg);
+    cursor:pointer;
+    color:white;
+    font-size:14px;
+    line-height:1.4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+.bigHeart:before, .bigHeart:after{
+    content:"";
+    width:180px;
+    height:160px;
+    background:#e91e63;
+    border-radius:50%;
+    position:absolute;
+}
+.bigHeart:before{ top:-80px; left:0; }
+.bigHeart:after{ left:90px; top:0; }
+
+/* Continue heart */
+.continueHeart{
+    width:120px;
+    height:100px;
+    background:white;
+    color:#e91e63;
+    font-weight:bold;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:50%;
+    cursor:pointer;
+    position:relative;
+    margin:20px auto;
+}
+
+/* مراحل الحياة */
+.stage{
+    margin-top:20px;
+    font-size:22px;
+}
+
+/* رسومات CSS بسيطة للأحداث */
+.person{
+    display:inline-block;
+    width:20px;
+    height:40px;
+    background:#e91e63;
+    border-radius:5px;
+    margin:2px;
+}
+.child{
+    width:15px; height:30px; background:orange; border-radius:5px; margin:2px;
+}
+.elder{
+    width:18px; height:38px; background:gray; border-radius:5px; margin:2px;
+}
+
+/* قبرين */
+.grave{
+    display:inline-block;
+    width:20px;
+    height:30px;
+    background:black;
+    margin:5px;
+    position:relative;
+}
+.graveHeart{
+    position:absolute;
+    top:-10px;
+    left:10px;
+    font-size:16px;
+    color:red;
+}
+</style>
+</head>
+<body>
+
+<!-- الأشهر -->
+<div id="monthsContainer">
+<div id="may" class="month" onclick="nextMonth('june', this)">May 2025</div>
+<div id="june" class="month hidden" onclick="nextMonth('july', this)">June</div>
+<div id="july" class="month hidden" onclick="nextMonth('august', this)">July</div>
+<div id="august" class="month hidden" onclick="nextMonth('september', this)">August</div>
+<div id="september" class="month hidden" onclick="nextMonth('october', this)">September</div>
+<div id="october" class="month hidden" onclick="nextMonth('november', this)">October</div>
+<div id="november" class="month hidden" onclick="nextMonth('december', this)">November</div>
+<div id="december" class="month hidden" onclick="nextMonth('january', this)">December</div>
+<div id="january" class="month hidden" onclick="nextMonth('february', this)">January</div>
+<div id="february" class="month hidden" onclick="showBigHeart(this)">February</div>
+</div>
+
+<!-- قلب كبير يظهر بعد الأشهر -->
+<div id="bigHeartContainer" class="hidden">
+    <div class="bigHeart" onclick="explodeHeart(this)"></div>
+</div>
+
+<!-- قلب Continue -->
+<div id="continueContainer" class="hidden">
+    <div class="continueHeart" onclick="showLifeStages()">CONTINUE</div>
+</div>
+
+<!-- مراحل الحياة -->
+<div id="lifeStages" class="hidden">
+    <div class="stage" id="stageDisplay"></div>
+</div>
+
+<!-- موسيقى -->
+<audio id="bgMusic" src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" loop></audio>
+
+<script>
+// قائمة الأشهر للتكبير التدريجي
+let scale = 1.0;
+function nextMonth(nextId, elem){
+    // قلب صغير ملون عند كل ضغط
+    createFlyingHeart();
+    scale += 0.05;
+    elem.style.transform = `scale(${scale})`;
+    elem.classList.add("hidden");
+    document.getElementById(nextId).classList.remove("hidden");
+}
+
+// قلوب صغيرة ملونة
+function createFlyingHeart(){
+    const colors = ['#e91e63','#ff5722','#ffeb3b','#4caf50','#2196f3','#9c27b0'];
+    const heart = document.createElement("div");
+    heart.classList.add("flyingHeart");
+    heart.style.background = colors[Math.floor(Math.random()*colors.length)];
+    heart.style.left = Math.random()*window.innerWidth + "px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),3000);
+}
+
+// ظهور القلب الكبير
+function showBigHeart(elem){
+    createFlyingHeart();
+    document.getElementById('monthsContainer').classList.add('hidden');
+    document.getElementById('bigHeartContainer').classList.remove('hidden');
+}
+
+// انفجار القلب الكبير + الرسالة داخل القلب
+function explodeHeart(elem){
+    const music = document.getElementById("bgMusic");
+    music.play().catch(()=>{});
+    // انشاء قلوب كثيرة
+    for(let i=0;i<30;i++) createFlyingHeart();
+    // اظهار رسالة كاملة داخل القلب
+    elem.innerHTML = "14 Feb 2026<br>I didn't believe in love until I meet you,<br>Happy Valentine my one and only love,<br>I hope we will be together forever 💗";
+    setTimeout(()=>{
+        document.getElementById('bigHeartContainer').classList.add('hidden');
+        document.getElementById('continueContainer').classList.remove('hidden');
+    },4000);
+}
+
+// ظهور مراحل الحياة
+function showLifeStages(){
+    document.getElementById('continueContainer').classList.add('hidden');
+    document.getElementById('lifeStages').classList.remove('hidden');
+    displayStages();
+}
+
+// مراحل الحياة بالرسومات CSS
+let stages = [
+    {text:"Just us together", elements:['person','person']},
+    {text:"Our little family begins", elements:['person','person','child']},
+    {text:"Kids growing", elements:['person','person','child','child']},
+    {text:"Growing old together", elements:['elder','elder']},
+    {text:"Forever Together", elements:['grave','grave']}
+];
+let stageIndex=0;
+function displayStages(){
+    if(stageIndex>=stages.length) return;
+    const stage = stages[stageIndex];
+    const container = document.getElementById('stageDisplay');
+    container.innerHTML = stage.text + "<br>";
+    stage.elements.forEach(cls=>{
+        if(cls==='grave'){
+            container.innerHTML += `<div class="grave"><span class="graveHeart">❤</span></div>`;
+        } else {
+            container.innerHTML += `<div class="${cls}"></div>`;
+        }
+    });
+    stageIndex++;
+    setTimeout(displayStages,4000);
+}
+</script>
+</body>
+</html>
